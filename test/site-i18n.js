@@ -75,9 +75,16 @@ const srv = app.listen(0, async () => {
   PORT = srv.address().port;
   try {
     // ── Endpoint: cache hit, partial, fail-open, unsupported lang ─────────────
+    // The fail-open check needs a genuinely keyless endpoint: CI passes a real
+    // ANTHROPIC_API_KEY (workflow secret), and with a key the endpoint live-
+    // translates the uncached string instead of omitting it. So hide the key
+    // for this request only, then restore it for the live-provider check below.
+    const savedAnthropicKey = process.env.ANTHROPIC_API_KEY;
+    delete process.env.ANTHROPIC_API_KEY;
     const hit = await req('POST', '/api/i18n/translate', { lang: 'zh', strings: ['Get Started Free', 'An uncached phrase that no one seeded'] });
     check('endpoint returns seeded translation from cache', hit.status === 200 && hit.json.translations['Get Started Free'] === '免费开始', hit.body);
     check('endpoint omits an uncached string (no API key → fail open)', hit.json.translations['An uncached phrase that no one seeded'] === undefined);
+    if (savedAnthropicKey) process.env.ANTHROPIC_API_KEY = savedAnthropicKey;
 
     const many = await req('POST', '/api/i18n/translate', { lang: 'zh', strings: ['Frequently Asked Questions', 'Get Started Free'] });
     check('endpoint serves multiple cache hits', many.json.translations['Frequently Asked Questions'] === '常见问题' && many.json.translations['Get Started Free'] === '免费开始');
