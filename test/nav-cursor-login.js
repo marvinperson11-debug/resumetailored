@@ -30,7 +30,7 @@ check('site-nav.js has no Job Tracker tab', !/'Job Tracker'/.test(siteNav));
 check('site-nav.js has no /job-tracker link in its LINKS', !/\/job-tracker/.test(siteNav));
 // It must still live inside the Free Tools hub.
 const score = read('public/score.html');
-check('/score (Free Tools hub) still links Job Tracker', /href="\/job-tracker"/.test(score));
+check('/score (Free Tools hub) still links Job Tracker', /href="\/tracker"/.test(score));
 // The homepage's own nav must not carry a Job Tracker tab either.
 const index = read('public/index.html');
 check('homepage nav has no Job Tracker link', !/href="\/job-tracker"/.test(index));

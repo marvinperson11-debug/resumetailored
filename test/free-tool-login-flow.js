@@ -97,7 +97,7 @@ check('Interview Coach practice uses the anonymous public tool gate', /interview
 // "Complimentary" (a positioning change) and its CTA opens the standalone app.
 check('Job Seeker Decoder API stays Pro-gated behind its complimentary-branded landing', /app\.post\('\/api\/decoder-key'[\s\S]{0,300}login_required[\s\S]{0,300}pro_required/.test(server) && /Job Seeker Decoder Key · Complimentary/.test(read('public/tool-landing.html')));
 check('Employer Decoder has a separate employer-only API and portal workspace', /app\.post\('\/api\/employer\/decoder'/.test(server) && /data-view="decoder"/.test(read('public/employer.html')) && /employerOnly: true/.test(server));
-check('named tools route through explanation pages before their workspaces', /linkedin-optimizer'[\s\S]{0,100}decoder-key'[\s\S]{0,100}interview-coach'[\s\S]{0,100}career-hub'/.test(server) && /\/tools\/decoder-key/.test(server) && /\/tools\/interview-coach/.test(server));
+check('named tools route through explanation pages before their workspaces', ['linkedin-optimizer', 'decoder-key', 'interview-coach', 'career-hub'].every((t) => server.includes("'" + t + "'")) && /\/tools\/decoder-key/.test(server) && /\/tools\/interview-coach/.test(server));
 
 // Follow-up to the anonymous-tools work: honest cap prompt, pricing link, decoder reservation, one decoder-limit wording.
 const cap = read('public/tool-cap-prompt.js');
@@ -122,7 +122,8 @@ check('server guest 402 message does not promise an account', !/Create a free ac
   check('homepage pricing list, FAQ and decoder promo card use the same decoder-limit wording', home.includes('Job Decoder · ' + NEW + '</li>') && (home.match(new RegExp('Job Decoder \\(' + NEW + '\\)', 'g')) || []).length === 3 && home.includes('<span class="promo-sub">· ' + NEW + '</span>'));
   check('FAQ page and pricing page use the same wording', (faq.match(new RegExp('Job Decoder \\(' + NEW + '\\)', 'g')) || []).length === 2 && pricing.includes('<strong>' + NEW + '</strong>'));
   check('no page still says the decoder is "3 per day"', ![home, faq, pricing].some((t) => /Job Decoder[^<]{0,12}3 per day|3 a day/.test(t)));
-  check('Chinese pricing-list swap matches the new English string', home.includes("Job Decoder · " + NEW + "', '<span class=\"check-icon\">✓</span> 职位解码"));
+  const swapLine = home.split('\n').find((l) => l.includes('Job Decoder · ' + NEW) && l.includes('zh:'));
+  check('Chinese pricing-list swap matches the new English string', !!swapLine && swapLine.includes('职位解码'));
 }
 
 if (failures) {

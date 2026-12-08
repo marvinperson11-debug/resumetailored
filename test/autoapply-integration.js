@@ -70,7 +70,7 @@ check('component omits the current page (self)', /norm\(t\.href\)\s*!==\s*here/.
 check('component lists the Auto-Applyer', /\/tools\/autoapply/.test(rt));
 // Every required tool href appears in the component's inventory.
 ['/ai-resume-tailor', '/ai-cover-letter-generator', '/free-ats-resume-checker', '/resume-analyzer',
- '/tools/ats-keyword-extractor', '/linkedin-optimizer', '/job-tracker', '/share-resume-link',
+ '/tools/ats-keyword-extractor', '/linkedin-optimizer', '/tracker', '/share-resume-link',
  '/resume-examples', '/cover-letter-examples', '/tools/salary-negotiation', '/tools/resume-ab-tracker',
  '/tools/offer-comparison', '/tools/job-description-decoder', '/tools/weekly-report',
  '/tools/follow-up-generator', '/tools/mock-interview', '/job-finder', '/tools/autoapply'

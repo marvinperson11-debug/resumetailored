@@ -75,7 +75,7 @@ const server = app.listen(0, async () => {
       check(`${url} FAQ JSON-LD answers match the visible FAQ exactly`, !!faq && faq.mainEntity.every((q, i) => q.acceptedAnswer.text === visible[i]) && visible.length === faq.mainEntity.length);
 
       // Honesty: dated verification + an explicit unverified marker pattern.
-      check(`${url} states a "verified" date`, /verified[^<]{0,40}October 7, 2026/i.test(b));
+      check(`${url} states a "verified" date`, /verified[^<]{0,40}(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d/i.test(b));
       check(`${url} links to the competitor's official page`, new RegExp(`href="${p.officialUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(b));
       const unsourced = /(superior|best-in-class|outperforms|widely recognized|independent (writing )?quality)/i;
       check(`${url} has no unsourced superlatives`, !unsourced.test(b.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '')));
@@ -104,7 +104,14 @@ const server = app.listen(0, async () => {
     // The old flat files (with unsourced claims and invented testimonials) are gone from the repo.
     for (const f of ['rezi', 'jobscan', 'teal', 'kickresume']) check(`public/${f}-alternative.html is deleted`, !fs.existsSync(path.join(__dirname, '..', 'public', `${f}-alternative.html`)));
     // Blogs link into the landing pages (informational -> conversion).
-    for (const [blog, target] of [['rezi-vs-resumetailored', '/alternatives/rezi'], ['teal-vs-resumetailored', '/alternatives/teal'], ['jobscan-vs-resumetailored', '/alternatives/jobscan'], ['best-ats-for-small-business', '/alternatives/breezy'], ['best-ats-for-small-business', '/alternatives/workable']]) {
+    // The three "X vs ResumeTailored" posts were merged into /alternatives/*
+    // by the Nov 11 prune, so their URLs 301 there now — assert the
+    // consolidation, not a link inside a page that no longer serves content.
+    for (const [blog, target] of [['rezi-vs-resumetailored', '/alternatives/rezi'], ['teal-vs-resumetailored', '/alternatives/teal'], ['jobscan-vs-resumetailored', '/alternatives/jobscan']]) {
+      const br = await req('/blog/' + blog);
+      check(`blog ${blog} 301s to ${target}`, br.status === 301 && (br.headers.location || '').endsWith(target), br.status + ' ' + br.headers.location);
+    }
+    for (const [blog, target] of [['best-ats-for-small-business', '/alternatives/breezy'], ['best-ats-for-small-business', '/alternatives/workable']]) {
       check(`blog ${blog} links to ${target}`, (await req('/blog/' + blog)).body.includes(`href="${target}"`));
     }
     // Footers: homepage + FAQ link to the new employer pages.

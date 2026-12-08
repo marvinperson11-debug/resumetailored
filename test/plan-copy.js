@@ -47,7 +47,7 @@ const wrongPro = [];
 for (const p of pages) for (const m of text[p].matchAll(/(?:ResumeTailored|\bPro\b|专业版)[^<>$\n]{0,24}\$\s?(\d+(?:\.\d{2})?)\s?(?:\/\s?(?:mo|month)|\/月| per month| a month)/g)) {
   const v = Number(m[1]);
   const around = text[p].slice(Math.max(0, m.index - 500), m.index + m[0].length + 200);
-  if (/Jobscan|Teal|Rezi|Kickresume|Enhancv|Zety|Resume\.io|Resume Worded|Canva|Novoresume|LinkedIn Premium|ChatGPT/i.test(around)) continue; // a competitor's price named beside ours
+  if (/Jobscan|Teal|Rezi|Kickresume|Enhancv|Zety|Resume\.io|Resume Worded|Canva|Novoresume|LinkedIn Premium|ChatGPT|Huntr/i.test(around)) continue; // a competitor's price named beside ours
   if (v !== PRO_PRICE && ![49, 99, 299].includes(v)) wrongPro.push(p + ':' + m[0]); // 49/99/299 are the Employer tiers
 }
 check('every "Pro … $N/month" on the site says $' + PRO_PRICE, wrongPro.length === 0, wrongPro.slice(0, 4).join(' | '));
