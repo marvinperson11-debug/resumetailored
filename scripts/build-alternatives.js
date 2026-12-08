@@ -306,7 +306,7 @@ const PAGES = [
     slug: 'breezy', audience: 'employer', name: 'Breezy HR',
     officialUrl: 'https://breezy.hr/pricing', officialLabel: "Breezy HR's pricing page",
     title: 'Best Breezy HR Alternative in 2026: Hiring Portal from $0',
-    meta: "Breezy HR vs ResumeTailored for Employers: free plans, paid tiers from $49/mo, video interviews and e-signatures compared, checked Oct 7, 2026.",
+    meta: "Breezy HR vs ResumeTailored for Employers: Breezy dropped its free plan; ours starts free, paid tiers from $49/mo, video interviews and e-signatures compared.",
     h1: 'Best Breezy HR Alternative in 2026',
     sub: 'Breezy HR is a mature applicant tracker with job-board distribution. If you are a small team that wants AI-ranked applicants, video interviews and e-signatures at a lower monthly price, here is an honest comparison.',
     keywords: 'breezy hr alternative, alternative to breezy, breezy hr pricing, small business applicant tracking system, free ats for small business',
